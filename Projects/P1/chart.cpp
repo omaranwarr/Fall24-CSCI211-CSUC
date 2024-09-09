@@ -57,15 +57,18 @@ void getBarChartInformation(barChart* chart)
 void drawBarChart(barChart* chart)
 {
     // Generate the bar chart
+    // rows will be decided by max height, going down to zero
     for (int row = chart->maxHeightOfBars; row > 0; row--) 
     {
+        // columns will be decided by number of bars
         for (int col = 0; col < chart->numOfBars; col++) 
         {
+            // if the bar height is greater or equal to current row, print a *
             if (chart->bars[col] >= row) 
             {
                 cout << '*';
             } 
-            else 
+            else // columns with a value less than row will not print untill the row number is equal or less than it
             {
                 cout << ' ';
             }
@@ -86,7 +89,7 @@ int main()
     barChart* chart = new barChart;
 
     getBarChartInformation(chart);
-    
+    // if no values were added, nothing to print and just return    
     if(chart->numOfBars == 0)
         return 0;
     
