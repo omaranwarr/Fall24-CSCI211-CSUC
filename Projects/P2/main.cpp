@@ -1,3 +1,6 @@
+// main.cpp
+// Anwar, Omar
+// oanwar
 #include <iostream>
 #include "video.h"
 
@@ -15,7 +18,9 @@ int main()
     Video* videos[MAX] = {nullptr};
     int video_count = 0;
 
-    // cout << "what sort of sorting do you want? ";
+
+    // getting type of input
+    // if its anything other than 'rating', 'title' or 'length', it will return 1 with and error msg
     string sort;
     getline(cin,sort);
     if (sort != "rating" && sort != "title" && sort != "length")
@@ -23,7 +28,8 @@ int main()
         cerr << sort << " is not a legal sorting method, giving up.\n";
         return ++result;
     }
-    // bootest = false;
+
+    // starts taking in input from stdin
     while(getline(cin,title))
     {
         // test = true;
@@ -42,14 +48,7 @@ int main()
         video_count++;
         cin.ignore();
     }
-
-    // for (int i=0 ; i<video_count ; i++)
-    // {
-    //     videos[i]->printVideoDetails();
-    // }
-
-    // video sorting starts here
-
+    // where the videos are swapped
     for (int last = video_count-1 ; last > 0 ; last--)
     {
         for (int cur = 0 ; cur < last ; cur++)
@@ -61,12 +60,12 @@ int main()
         }
         
     }
-
+    // printing the sorted videos
     for (int i=0 ; i<video_count ; i++)
     {
         videos[i]->printVideoDetails();
     }
-    
+    // deallocating the memory
     for (int i=0 ; i<video_count ; i++)
     {
         delete videos[i];

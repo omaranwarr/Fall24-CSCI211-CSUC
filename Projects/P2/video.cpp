@@ -1,9 +1,9 @@
+// video.cpp
+// Anwar, Omar
+// oanwar
+
 #include "video.h"
 
-void Video::swapVideos(Video* v1, Video* v2)
-{
-
-}
 void Video::printVideoDetails()
 {
     cout << m_title << ", " << m_url << ", " << m_comment << ", " << m_length << ", ";

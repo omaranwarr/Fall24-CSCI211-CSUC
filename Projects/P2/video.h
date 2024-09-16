@@ -1,3 +1,7 @@
+// video.h
+// Anwar, Omar
+// oanwar
+
 #ifndef __VIDEO__H
 #define __VIDEO__H
 
@@ -33,7 +37,6 @@ public:
     float getLength();
     int getRating();
 
-    void swapVideos(Video* v1, Video* v2);
     void printVideoDetails();
 
     bool compareRatings(Video* otherVideo);
