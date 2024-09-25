@@ -65,6 +65,7 @@ public:
     void inserAtHead(int data)
     {
         head=new Node(data,head);
+        size++;
     }
 
     // insert a new element into the list in sorted order
@@ -88,8 +89,19 @@ public:
             newnode->next = current->next;
             current->next = newnode;
         }
+        size++;
     }
+    int removeFromHead()
+    {
+        Node* toRemove = head;
+        int toReturn = head->data;
 
+        head = head->next;
+
+        delete toRemove;
+        size--;
+        return toReturn;
+    }
     // remove the first occurrence of an element from the list
     void remove(int data) {
         Node* current = head;
@@ -116,6 +128,7 @@ public:
 
         // delete the node containing data and free up memory
         delete current;
+        size--;
     }
 };
 
