@@ -1,4 +1,11 @@
-#include <iostream>
+// dstack.h
+// Anwar, Omar
+// oanwar
+
+#ifndef DSTACK__H_
+#define DSTACK__H_
+
+#include "LinkedList.h"
 
 using namespace std;
 
@@ -6,18 +13,20 @@ using namespace std;
 class dstack
 {
 private:
-    /* data */
+    LinkedList<double>* stk;
 public:
-    dstack(/* args */);
+    dstack();
     ~dstack();
+    //inserts double X in the stack
+    void push(double x);
+    //removes last added double to stack and returns it.
+    double pop();
+    // to check if stack is empty or not
+    bool isEmpty();
+
+
 };
 
-dstack::dstack(/* args */)
-{
 
-}
 
-dstack::~dstack()
-{
-    
-}
+#endif
