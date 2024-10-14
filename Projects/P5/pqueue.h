@@ -1,36 +1,33 @@
-#ifndef PQUEUE__H__
-#define PQUEUE__H__
-
+//Anwar, Omar
+//oanwar
+//pqueue.h
 #include<iostream>
+#include"cust.h"
+#ifndef PQUEUE_H
+#define PQUEUE_H
 using namespace std;
 
-class pqueue
+
+class Pqueue
 {
-private:
-    // inner class for each node in the list
-    class Node {
-    public:
-        int data; // data stored in the node
-        Node* next; // pointer to next node in the list
-
-        // constructor for creating a new node
-        Node(int data) {
-            this->data = data;
-            next = nullptr;
-        }
-    };
-
-    Node* head;
-
-public:
-    pqueue(/* args */);
-    ~pqueue();
-    // insert a new element into the list in sorted order
-    void insert(int data);
-    // remove the first occurrence of an element from the list
-    void remove(int data);
+        public:
+                Pqueue(){m_head=NULL; m_count=0;}//pqueue constructor
+                ~Pqueue();//pqueue desturctor
+                void enqueue(Cust *cust, int priority);
+                Cust* dequeue();
+                int first_priority(){if(m_head!=NULL){return(m_head->m_priority);} return(-1);}//returns the priority of the first element
+                bool empty(){return(m_head==NULL);}//returns true if there are no elements in the queue
+                int length(){return m_count;}//returns the amount of elements in the queue
+        private:
+                class Node
+                {
+                        public:
+                                Cust *m_cust;
+                                int m_priority;
+                                Node *m_next;
+                                Node(Cust *cust, int priority, Node *next) {m_cust=cust; m_priority=priority; m_next=next;}
+                };
+                Node* m_head;
+                int m_count;
 };
-
-
-
 #endif
